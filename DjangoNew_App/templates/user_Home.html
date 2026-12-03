@@ -1,0 +1,16 @@
+ 
+      {% include "headder.html" %}
+          <div class="container">
+            <h2 id="rgstr">Home</h2>
+            <form action="" method="post" >
+                {% csrf_token %}           
+
+               <h2>Welcome {{usr}}<h2>
+            </form>
+            <Center><a href="{% url 'user_EditProfile'  %}" class=" btn btn-info">View Profile</a></center>
+
+        </div>
+    </div>
+
+    </body>
+</html>

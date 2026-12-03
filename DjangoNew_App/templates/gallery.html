@@ -1,0 +1,18 @@
+  
+    <body>
+        {% include "headder.html" %}
+    <div class="container">
+          <h2 id="rgstr">Upload Image</h2>
+          <form action="" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <h4 style="float:right">Welcome  {{usr}}<h4>
+            <div class="form-group">
+              <input type="file" class="form-control" id="photo" name="photo" placeholder="Your photo.." required>      
+            </div>  
+            <input type="submit" value="upload">
+            <Center><a href="{% url 'user_GalleryView'  %}" class=" btn btn-info"> View Gallery </a></center>
+
+        </form>
+        </div>
+    </body>
+</html>

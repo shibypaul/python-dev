@@ -1,0 +1,36 @@
+   
+      {% include "main.html" %}
+      <h4 style="float:right">Welcome  {{usr}}<h4>
+     {% if r %}
+        <div class="container">
+            <h2>Profile Details</h2>
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Email</th>
+                  <th>Address</th>
+                  <th colspan="2"><center>#</center></th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for i in r %}
+                <tr>
+                    <td>{{i.name}}</td>
+                    <td>{{i.phone}}</td>
+                    <td>{{i.email}}</td>
+                    <td>{{i.address}}</td>
+                </tr>
+                {% endfor %}               
+              </tbody>
+            </table>
+          </div>  
+    {% else %}     
+    <h2> No Records To Show! </h2>
+    {% endif %}
+    <Center><a href="{% url 'user_EditProfile'  %}" class=" btn btn-info">Back</a></center>
+    </div>
+    </body>
+</html>
+          

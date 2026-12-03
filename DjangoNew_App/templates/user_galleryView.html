@@ -1,0 +1,22 @@
+   
+        {% include "headder.html" %}
+            <div class="container">
+              <h2 id="rgstr">View gallery</h2>
+              <form action=""  method ="post">
+                  {% csrf_token %}
+                  <h4 style="float:right">Welcome  {{usr}}<h4>
+                  <div class="form-group">
+                     
+                    {% for i in r %}   
+                    <img src='/media/{{i.photo}}' width="100px">
+                    {% endfor %}
+
+                  </div>
+  
+                  
+              </form>
+          </div>
+      </div>
+      </body>
+  </html>
+  

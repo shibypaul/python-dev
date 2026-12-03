@@ -1,0 +1,36 @@
+{% include 'admin_headder.html' %}  
+    <body>
+     {% if r %}
+        <div class="container">
+            <h2>User Details</h2>
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Address</th>
+                  <th>Phone</th>
+                  <th>Email</th>
+                  <th colspan="2"><center>#</center></th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for i in r %}
+                <tr>
+                  <td>{{i.name}}</td>
+                  <td>{{i.address}}</td>
+                  <td>{{i.phone}}</td>
+                  <td>{{i.email}}</td>
+                  <td><a href="{% url 'admin_DeleteUser' i.id %}"> Delete</a></td>
+
+                </tr>
+                {% endfor %}               
+              </tbody>
+            </table>
+          </div>  
+    {% else %}     
+    <h2> No Records To Show! </h2>
+    {% endif %}
+    <Center><a href="{% url 'admin_home_Page'  %}" class=" btn btn-info">Back</a></center>
+    </body>
+</html>
+          

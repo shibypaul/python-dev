@@ -1,0 +1,34 @@
+
+        {% include "headder.html" %}
+        <div class="container">
+            
+            <h2 id="hdng">Search Contact</h2>
+            <form action="" method="post" >
+                {% csrf_token %}
+                <h4 style="float:right">Welcome  {{usr}}<h4>
+                <div class="form-group">
+                    <input type="text" class="form-control" id="name" name="name" placeholder="Enter Name.." required>
+                </div>
+                <input type="submit" value="Search"/>
+            </form>
+
+        {% if r %}
+            <center><h2 id="hdng"></h2></center>
+            {% for i in r %}
+                <div class="card">
+                    <h1>{{i.contactname}}</h1>
+                    <p class="title">{{i.contactphone}}</p>
+                    <p>{{i.contactemail}}</p>
+                </div>  
+            {% endfor %}          
+        </div>
+        {% else %}   
+        {% if msg %}         
+        <center>
+            <h2> {{msg}} </h2>
+        </center>
+        {% endif %}
+        {% endif %}
+    </div>
+    </body>
+</html>

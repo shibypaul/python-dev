@@ -1,0 +1,36 @@
+   
+      {% include "headder.html" %}
+      <h4 style="float:right">Welcome  {{usr}}<h4>
+     {% if r %}
+        <div class="container">
+            <h2>Contact Details</h2>
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Email</th>
+                  <th colspan="2"><center>#</center></th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for i in r %}
+                <tr>
+                  <td>{{i.contactname}}</td>
+                  <td>{{i.contactphone}}</td>
+                  <td>{{i.contactemail}}</td>
+                  <td><a href="{% url 'user_EditContact_Page' i.contactemail %}"> Edit</a></td>
+                  <td><a href="{% url 'user_DeleteContact' i.contactemail %}"> Delete</a></td>
+                </tr>
+                {% endfor %}               
+              </tbody>
+            </table>
+          </div>  
+    {% else %}     
+    <h2> No Records To Show! </h2>
+    {% endif %}
+    <Center><a href="{% url 'userAddContact_Page'  %}" class=" btn btn-info">Back</a></center>
+    </div>
+    </body>
+</html>
+          

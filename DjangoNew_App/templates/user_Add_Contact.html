@@ -1,0 +1,32 @@
+   
+   
+      {% include "headder.html" %}
+          <div class="container">
+            <h2 id="rgstr">Add New Contact</h2>
+            <form action=""  method ="post">
+                {% csrf_token %}
+                <h4 style="float:right">Welcome  {{usr}}<h4>
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" class="form-control" id="name" name="name" placeholder="Your Name.." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="number" class="form-control" id="phone" name="phone" placeholder="Your phone.." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="Your email.." required>      
+                </div>
+                <input type="submit" value="Add"/>
+                <Center><a href="{% url 'user_ViewContacts_Page'  %}" class=" btn btn-info"> View Contacts </a></center>
+            </form>
+            {% if msg  %}
+              <h3> {{msg}} </h3>
+            {% endif %}
+        </div>
+    </div>
+    </body>
+</html>
